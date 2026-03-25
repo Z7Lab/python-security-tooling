@@ -1,0 +1,30 @@
+# =============================================================================
+# Bandit security-only configuration
+# Standalone config for security scanning — does not interfere with
+# project-level bandit configs. Used by scan-source-threats.sh.
+#
+# Usage:
+#   bandit -c configs/bandit-security.yaml -r src/
+#   bandit -c configs/bandit-security.yaml -t B901,B902,B903 -r src/
+# =============================================================================
+
+# Directories to skip
+exclude_dirs:
+  - tests
+  - test
+  - .venv
+  - venv
+  - env
+  - node_modules
+  - __pycache__
+  - .git
+  - dist
+  - build
+  - .eggs
+  - .tox
+
+# Skip test files
+skips: []
+
+# Report only medium+ severity
+# (override with -ll or -lll on command line for lower thresholds)

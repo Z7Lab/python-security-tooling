@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bandit-glassworm"
+version = "0.1.0"
+description = "Bandit checks for Glassworm-style supply chain attacks: Unicode obfuscation, suspicious eval/exec chains, and blockchain C2 indicators."
+requires-python = ">=3.9"
+license = {text = "MIT"}
+dependencies = [
+    "bandit>=1.7.0",
+]
+
+
+[project.entry-points."bandit.plugins"]
+unicode_variation_selectors = "bandit_glassworm.unicode_obfuscation:detect_unicode_variation_selectors"
+suspicious_eval_exec = "bandit_glassworm.eval_exec_chain:detect_suspicious_eval_exec"
+blockchain_c2_addresses = "bandit_glassworm.blockchain_c2:detect_blockchain_c2_indicators"
+
+[tool.bandit]
+exclude_dirs = ["tests"]
